@@ -25,7 +25,7 @@ This is a pnpm + Turbo monorepo template designed for production-ready projects.
 
 - **Package Manager**: pnpm (enforced by preinstall hook, requires pnpm@12.30.1)
 - **Task Orchestration**: Turbo with caching and parallel execution
-- **Node Version**: >= 20.0.0
+- **Node Version**: >= 22.23.4
 
 ## Development Commands
 
