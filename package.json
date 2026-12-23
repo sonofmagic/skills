@@ -51,7 +51,7 @@
     "@icebreakers/changelog-github": "^2.1.10",
     "@icebreakers/commitlint-config": "^4.1.9",
     "@icebreakers/eslint-config": "^8.0.26",
-    "@icebreakers/monorepo": "^6.7.1",
+    "@icebreakers/monorepo": "^6.7.2",
     "@icebreakers/stylelint-config": "^6.0.11",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^26.6.12",
@@ -78,7 +78,6 @@
     "turbo": "^2.11.17",
     "type-fest": "^6.0.3",
     "typescript": "^5.9.3",
-    "unbuild": "^3.6.1",
     "vitest": "~5.1.2",
     "yaml": "^2.9.1"
   },
