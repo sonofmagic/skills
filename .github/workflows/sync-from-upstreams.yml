@@ -73,14 +73,17 @@ jobs:
               exit 1
             fi
 
-            LOCAL_CLONE_DIR="${CLONE_ROOT}/$(echo "${REPO}" | tr '/' '_')"
+            LOCAL_CLONE_DIR="${CLONE_ROOT}/$(echo "${REPO}@${REF}" | tr '/' '_')"
             REPO_URL="https://github.com/${REPO}.git"
             if [ -n "${UPSTREAM_READ_TOKEN:-}" ]; then
               REPO_URL="https://x-access-token:${UPSTREAM_READ_TOKEN}@github.com/${REPO}.git"
             fi
 
             echo "Syncing ${REPO}@${REF}:${SOURCE_PATH} -> ${TARGET_SUBDIR}"
-            git clone --depth 1 --filter=blob:none --sparse --branch "${REF}" "${REPO_URL}" "${LOCAL_CLONE_DIR}"
+            # 同一 repo 的多个 source_path 复用一次 clone，避免第二次 clone 到非空目录失败。
+            if [ ! -d "${LOCAL_CLONE_DIR}" ]; then
+              git clone --depth 1 --filter=blob:none --sparse --branch "${REF}" "${REPO_URL}" "${LOCAL_CLONE_DIR}"
+            fi
             git -C "${LOCAL_CLONE_DIR}" sparse-checkout set --cone "${SOURCE_PATH}"
 
             if [ ! -d "${LOCAL_CLONE_DIR}/${SOURCE_PATH}" ]; then
