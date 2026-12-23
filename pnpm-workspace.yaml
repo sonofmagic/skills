@@ -9,7 +9,7 @@ minimumReleaseAgeExclude:
   - '@icebreakers/commitlint-config@4.1.9'
   - '@icebreakers/eslint-config@8.0.26'
   - '@icebreakers/monorepo-templates@3.3.1'
-  - '@icebreakers/monorepo@6.7.1'
+  - '@icebreakers/monorepo@6.7.2'
   - '@icebreakers/stylelint-config@6.0.11'
   - '@isaacs/nonrecursive-glob-match@1.1.10'
   - '@napi-rs/wasm-runtime@1.3.1'
