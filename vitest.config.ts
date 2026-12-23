@@ -107,7 +107,7 @@ const projects = resolveProjects()
 export default defineConfig(() => {
   return {
     test: {
-      projects,
+      ...(projects.length ? { projects } : {}),
       coverage: {
         enabled: true,
         skipFull: true,

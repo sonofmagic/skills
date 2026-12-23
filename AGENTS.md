@@ -6,12 +6,13 @@ This pnpm + Turbo monorepo keeps template sources under `templates/` (`cli`, `cl
 
 ## Build, Test, and Development Commands
 
-- `pnpm install` — set up workspaces; ensure Node 20+ as defined in `package.json`.
+- `pnpm install` — set up workspaces; ensure Node `>=22.23.4` as defined in `package.json`.
 - `pnpm dev` — run `turbo run dev --parallel` for all apps that expose a `dev` script.
 - `pnpm build` — execute `turbo run build` to build every workspace with caching.
 - `pnpm test` / `pnpm test:dev` — run Vitest suites once or in watch mode across packages.
 - `pnpm lint` — invoke `turbo run lint` to apply ESLint/Stylelint policies repo-wide.
-- `pnpm script:sync` & `pnpm script:clean` — use the monorepo helper to align dependency versions or clear generated artifacts.
+- `pnpm script:deps-check` — inspect dependency consistency across workspaces.
+- `pnpm script:clean` — remove selected workspace packages with the repoctl helper.
 
 ## Coding Style & Naming Conventions
 

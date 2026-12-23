@@ -23,9 +23,9 @@ This is a pnpm + Turbo monorepo template designed for production-ready projects.
 
 ### Build System
 
-- **Package Manager**: pnpm (enforced by preinstall hook, requires pnpm@10.26.1)
+- **Package Manager**: pnpm (enforced by preinstall hook, requires pnpm@12.30.1)
 - **Task Orchestration**: Turbo with caching and parallel execution
-- **Node Version**: >= 20.0.0
+- **Node Version**: >= 22.23.4
 
 ## Development Commands
 
@@ -52,12 +52,12 @@ This is a pnpm + Turbo monorepo template designed for production-ready projects.
 
 ### Monorepo Helper Scripts
 
-| Command              | Description                                                  |
-| -------------------- | ------------------------------------------------------------ |
-| `pnpm script:init`   | Initialize template settings                                 |
-| `pnpm script:sync`   | Synchronize dependency and script versions across workspaces |
-| `pnpm script:clean`  | Remove sample packages and generated artifacts               |
-| `pnpm script:mirror` | Mirror configurations across workspaces                      |
+| Command                  | Description                                     |
+| ------------------------ | ----------------------------------------------- |
+| `pnpm script:init`       | Initialize workspace settings with repoctl      |
+| `pnpm script:deps-check` | Check dependency consistency across workspaces  |
+| `pnpm script:clean`      | Remove selected workspace packages with repoctl |
+| `pnpm script:mirror`     | Configure the VS Code binary mirror             |
 
 ### Git & Committing
 
@@ -114,5 +114,5 @@ When adapting this template for a new project:
 - Remove unused apps/packages with `pnpm script:clean`
 - Duplicate existing templates to create new modules quickly
 - Run `pnpm script:init` to align workspace configuration
-- Keep versions synchronized with `pnpm script:sync`
+- Check dependency consistency with `pnpm script:deps-check`
 - Update `package.json` name, repository, bugs URLs
